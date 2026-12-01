@@ -1,0 +1,64 @@
+:root{--bg:#0b0e14;--panel:#141a26;--line:#243049;--text:#e6ecf5;--dim:#8a97b0;--acc:#4de0c0;--bad:#ff5d6c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#app{height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen{display:none;height:100%;padding:14px 18px;flex-direction:column;align-items:center;gap:10px;overflow:auto}
+.screen.active{display:flex}
+h1{margin:6px 0;letter-spacing:.25em;font-size:34px;text-align:center}
+h1 span{display:block;font-size:13px;letter-spacing:.6em;color:var(--acc)}
+h1.small{font-size:26px}
+button,input{font:inherit;color:var(--text);background:#0e1420;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+button{cursor:pointer;background:#1b2538}
+button.primary{background:var(--acc);color:#05241d;border-color:var(--acc);font-weight:700}
+button.danger{border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.5}
+.cards{display:flex;gap:14px;width:min(760px,100%)}
+.card{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card h2{margin:0 0 4px;font-size:16px}
+.nick{display:flex;gap:10px;align-items:center}
+.err{color:var(--bad);min-height:1.2em;margin:0}
+header{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header b{font-size:22px;letter-spacing:.2em;color:var(--acc)}
+.row{display:flex;gap:8px;align-items:center}
+.cols{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;width:100%;flex:1;min-height:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+.panel h3{margin:0;font-size:14px}.panel small{color:var(--dim);font-weight:400}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+li{display:flex;align-items:center;gap:8px;background:#0e1420;border-radius:8px;padding:6px 8px}
+.dot{width:10px;height:10px;border-radius:50%;background:#444}.dot.on{background:#30a46c}
+.sw{width:16px;height:16px;border-radius:5px;border:1px solid #0006}
+.tag{margin-left:auto;font-size:12px;color:var(--dim)}.tag.ready{color:var(--acc)}
+li button{min-height:32px;padding:2px 8px;font-size:12px}
+.chat #chatLog{flex:1;overflow:auto;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.chat input{flex:1;min-width:0}
+.sys{color:var(--dim);font-style:italic}
+#settings{display:flex;flex-direction:column;gap:6px;flex:1}
+#settings label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+#settings input[type=number]{width:70px;padding:4px 6px;min-height:34px}
+#settings input[type=checkbox]{width:22px;height:22px;min-height:0}
+#banner{position:fixed;top:0;left:0;right:0;background:#b7791f;color:#000;text-align:center;padding:4px;z-index:9}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222c42;border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:9}
+#rotate{display:none;position:fixed;inset:0;background:var(--bg);z-index:99;align-items:center;justify-content:center;text-align:center;font-size:20px}
+@media (orientation:portrait) and (max-width:900px){#rotate{display:none}}
+@media (max-height:480px){h1{font-size:22px}.screen{padding:8px 12px}.cards{flex-direction:row}}
+.game-screen{align-items:stretch!important;gap:8px!important}.game-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}.game-head b{color:var(--acc);letter-spacing:.18em}.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:10px;flex:1;min-height:0}.map-wrap{min-height:0;display:flex;align-items:center;justify-content:center;background:#090d15;border:1px solid var(--line);border-radius:14px;padding:8px}.game-side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:7px;overflow:auto}.game-side h3{margin:0}.game-side ul{max-height:24%;overflow:auto}.game-side li{font-size:12px;padding:4px 7px}.game-side #myTasks{font-size:12px;color:var(--acc);padding:5px 0}.game-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.game-actions button{font-size:12px;padding:7px 5px;min-height:36px}.game-actions #leaveBtn2,.game-actions #backBtn{grid-column:span 2}#gameMap{position:relative;width:min(100%,950px);height:100%;min-height:260px;max-height:600px;aspect-ratio:16/9;overflow:hidden;border:3px solid #34445f;border-radius:24px;background-color:#182337;background-image:linear-gradient(90deg,transparent 49.5%,#ffffff0b 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#ffffff0b 50%,transparent 50.5%),linear-gradient(90deg,#ffffff08 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px);background-size:100% 100%,100% 100%,5% 5%,5% 5%}#gameMap:before,#gameMap:after{content:"";position:absolute;border:3px solid #53688766;border-radius:18px;pointer-events:none}#gameMap:before{left:30%;top:24%;width:40%;height:52%}#gameMap:after{left:8%;top:42%;width:84%;height:16%;border-left:0;border-right:0}.room-label{position:absolute;color:#a9bbd6;font-size:clamp(8px,1.3vw,13px);letter-spacing:.15em;font-weight:800;opacity:.75}.r1{left:43%;top:7%}.r2{left:7%;top:14%}.r3{right:8%;top:14%}.r4{left:7%;bottom:12%}.r5{right:8%;bottom:12%}.player-pin{position:absolute;transform:translate(-50%,-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}.pin-dot{width:18px;height:22px;border-radius:9px 9px 6px 6px;background:var(--player-color);border:2px solid #101827;box-shadow:0 2px 8px #0008}.player-pin.mine .pin-dot{outline:2px solid white}.player-pin.dead{opacity:.35;filter:grayscale(1)}.player-pin small{font-size:9px;background:#080d17d9;border-radius:4px;padding:1px 3px;white-space:nowrap}.task-pin{position:absolute;z-index:3;transform:translate(-50%,-50%);width:25px;height:25px;min-height:25px;padding:0;border-radius:50%;background:#4de0c0;color:#08231e;border:2px solid #b2fff0;font-weight:900;box-shadow:0 0 12px #4de0c088}.dpad{display:flex;flex-direction:column;align-items:center;gap:2px}.dpad>div{display:flex;gap:3px}.dpad button{min-height:30px;width:38px;padding:2px}.dpad>button{width:38px;min-height:30px;padding:2px}#meetingPanel{position:fixed;inset:0;background:#050811dd;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}#meetingPanel[hidden]{display:none}.meeting-card{width:min(520px,100%);max-height:90%;overflow:auto;background:#172237;border:1px solid #536887;border-radius:16px;padding:20px;text-align:center}.meeting-card h2{margin:0 0 8px}.meeting-card #voteOptions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}.meeting-card button{min-height:38px}
+@media(max-width:700px){.game-layout{grid-template-columns:minmax(0,1fr) 180px}.game-side{padding:6px}.game-actions{grid-template-columns:1fr}.game-actions #leaveBtn2,.game-actions #backBtn{grid-column:auto}.game-head{font-size:12px}.game-side h3{font-size:13px}}
+
+/* Portrait-friendly layout for phones: no forced rotation required. */
+@media (orientation:portrait) and (max-width:700px){
+  .screen{padding:10px;gap:8px}
+  .cards{flex-direction:column;max-width:520px}
+  .cols{display:flex;flex-direction:column;overflow:visible}
+  .panel{min-height:130px}
+  .game-layout{display:flex;flex-direction:column;overflow:visible}
+  .map-wrap{min-height:260px;padding:5px}
+  #gameMap{height:auto;min-height:260px;max-height:none;width:100%;aspect-ratio:4/3}
+  .game-side{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible}
+  .game-side h3,.game-side ul,#myTasks{grid-column:span 2}
+  .game-side ul{max-height:100px}
+  .dpad{grid-column:1;grid-row:4}
+  .game-actions{grid-column:2;grid-row:4;grid-template-columns:1fr}
+  .game-actions #leaveBtn2,.game-actions #backBtn{grid-column:auto}
+  .game-head{flex-wrap:wrap;font-size:12px}
+  #rotate{display:none!important}
+}

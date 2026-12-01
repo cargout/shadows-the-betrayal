@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Shadows: The Betrayal</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#111827">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="rotate"><div>Rotate your device to landscape</div></div>
+<div id="banner" hidden>Reconnecting…</div>
+<div id="toast" hidden></div>
+
+<main id="app">
+  <section id="menu" class="screen active">
+    <h1>SHADOWS<span>THE BETRAYAL</span></h1>
+    <label class="nick">Nickname <input id="name" maxlength="16" autocomplete="off" placeholder="Your name"></label>
+    <div class="cards">
+      <div class="card">
+        <h2>Create room</h2>
+        <input id="createPw" maxlength="32" type="password" placeholder="Password (optional)">
+        <button id="createBtn" class="primary">Create</button>
+      </div>
+      <div class="card">
+        <h2>Join room</h2>
+        <input id="joinCode" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="ROOM CODE">
+        <input id="joinPw" maxlength="32" type="password" placeholder="Password (if any)">
+        <button id="joinBtn" class="primary">Join</button>
+      </div>
+    </div>
+    <p id="menuErr" class="err"></p>
+  </section>
+
+  <section id="lobby" class="screen">
+    <header>
+      <div>Room <b id="roomCode"></b> <span id="lock"></span></div>
+      <div class="row">
+        <button id="copyLink">Copy invite link</button>
+        <button id="leaveBtn" class="danger">Leave</button>
+      </div>
+    </header>
+    <div class="cols">
+      <div class="panel"><h3>Players <small id="count"></small></h3><ul id="players"></ul></div>
+      <div class="panel chat"><h3>Chat</h3><div id="chatLog"></div>
+        <div class="row"><input id="chatInput" maxlength="200" placeholder="Message…" autocomplete="off"><button id="chatSend">Send</button></div>
+      </div>
+      <div class="panel"><h3>Settings <small id="hostNote"></small></h3>
+        <div id="settings">
+          <label>Max players <input type="number" id="s_maxPlayers" min="4" max="12"></label>
+          <label>Traitors <input type="number" id="s_traitors" min="1" max="3"></label>
+          <label>Discussion (s) <input type="number" id="s_discussionSec" min="10" max="120"></label>
+          <label>Voting (s) <input type="number" id="s_votingSec" min="10" max="120"></label>
+          <label>Kill cooldown (s) <input type="number" id="s_killCooldownSec" min="10" max="60"></label>
+          <label>Emergency meetings <input type="number" id="s_emergencyMeetings" min="0" max="3"></label>
+          <label class="chk">Anonymous votes <input type="checkbox" id="s_anonymousVotes"></label>
+        </div>
+        <div class="row">
+          <button id="readyBtn" class="primary">Ready</button>
+          <button id="startBtn" class="primary" hidden>Start game</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="playing" class="screen game-screen">
+    <header class="game-head"><div>SHADOWS · <b id="playRoom"></b></div><div id="roleLabel">Your role: ...</div><div id="gameStatus">Complete your mission</div></header>
+    <div class="game-layout">
+      <div class="map-wrap"><div id="gameMap" aria-label="Station map">
+        <div class="room-label r1">COMMAND</div><div class="room-label r2">ENGINE</div><div class="room-label r3">LAB</div><div class="room-label r4">SECURITY</div><div class="room-label r5">O2</div>
+        <div id="taskPins"></div><div id="playerPins"></div>
+      </div></div>
+      <aside class="game-side"><h3>Players</h3><ul id="gamePlayers"></ul><div id="myTasks"></div><div class="dpad"><button data-move="0,-3">▲</button><div><button data-move="-3,0">◀</button><button data-move="0,3">▼</button><button data-move="3,0">▶</button></div></div>
+        <div class="game-actions"><button id="taskBtn" class="primary">Do nearby task</button><button id="killBtn" class="danger" hidden>Eliminate nearby</button><button id="reportBtn">Report body</button><button id="meetingBtn">Emergency meeting</button><button id="leaveBtn2" class="danger">Leave match</button><button id="backBtn" hidden>Back to lobby (host)</button></div>
+      </aside>
+    </div>
+    <div id="meetingPanel" hidden><div class="meeting-card"><h2 id="meetingTitle">Meeting</h2><p id="meetingTimer"></p><div id="voteOptions"></div><button id="advanceMeeting" hidden>Start voting</button></div></div>
+  </section>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+<script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));</script>
+</body>
+</html>
